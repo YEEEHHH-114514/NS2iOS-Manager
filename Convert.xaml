@@ -1,0 +1,97 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="转换游戏 · NS2iOS Manager" Width="880" Height="740" MinWidth="780" MinHeight="640"
+ Background="#F3F5F8" Foreground="#172941" FontFamily="Microsoft YaHei UI" FontSize="14"
+ WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#EAF0F7"/><Setter Property="Foreground" Value="#214162"/>
+   <Setter Property="Padding" Value="14,6"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".8"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Padding" Value="7,5"/><Setter Property="BorderBrush" Value="#CDD6DF"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Background" Value="White"/>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Margin" Value="0,0,16,6"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+ </Window.Resources>
+ <DockPanel Background="#F3F5F8">
+  <Border DockPanel.Dock="Top" Background="#152843" Padding="26,16">
+   <StackPanel>
+    <TextBlock Foreground="White" FontSize="21" FontWeight="Bold" Text="转换游戏"/>
+    <TextBlock Foreground="#A8C5DF" FontSize="12.5" TextWrapping="Wrap" Margin="0,7,0,0"
+     Text="将 XCI / NSP 解密并转换为库模式游戏程序与资源。prod.keys 由你自己准备，只在转换时交给本机解密工具，管理器不会内置或复制它。安装包已内置转换引擎，也可使用本地更高版本的 ns2ios-packer-data 中的版本。"/>
+   </StackPanel>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Background="White" Padding="24,12">
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Name="Close" Content="关闭" Padding="16,7"/>
+    <Button DockPanel.Dock="Right" Name="Diagnostics" Content="导出诊断" Padding="12,7" Margin="0,0,8,0"/>
+    <Button DockPanel.Dock="Right" Name="Start" Content="开始转换" Padding="20,8" Margin="0,0,8,0" Foreground="White" Background="#087D71"/>
+    <TextBlock Name="Status" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="准备就绪"/>
+   </DockPanel>
+  </Border>
+  <DockPanel Margin="24,16,24,16">
+   <Border DockPanel.Dock="Top" Background="White" CornerRadius="10" Padding="18,14">
+    <Grid>
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+     </Grid.ColumnDefinitions>
+     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+     <TextBlock Grid.Row="0" Grid.Column="0" Text="游戏文件夹 / 镜像" VerticalAlignment="Center" Margin="0,0,12,8"/>
+     <TextBox Grid.Row="0" Grid.Column="1" Name="Game" Margin="0,0,8,8" ToolTip="选择一个只放该游戏的文件夹（可包含本体、更新 NSP 与 DLC NSP），或直接选择 .xci / .nsp 文件"/>
+     <Button Grid.Row="0" Grid.Column="2" Name="PickGameDir" Content="选文件夹" Margin="0,0,0,8" ToolTip="选择放有该游戏 XCI/NSP 的文件夹"/>
+     <Button Grid.Row="0" Grid.Column="3" Name="PickGameFile" Content="选 XCI/NSP" Margin="8,0,0,8" ToolTip="选择 .xci 或 .nsp 文件，转换该文件所在的游戏文件夹"/>
+
+     <TextBlock Grid.Row="1" Grid.Column="0" Text="解密密钥 prod.keys" VerticalAlignment="Center" Margin="0,0,12,8"/>
+     <TextBox Grid.Row="1" Grid.Column="1" Name="Keys" Margin="0,0,8,8" ToolTip="由你自己准备的 prod.keys；仅作为参数传给解密工具，不写入输出目录"/>
+     <Button Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Name="PickKeys" Content="选择 prod.keys" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
+
+     <TextBlock Grid.Row="2" Grid.Column="0" Text="输出目录" VerticalAlignment="Center" Margin="0,0,12,8"/>
+     <TextBox Grid.Row="2" Grid.Column="1" Name="Out" Margin="0,0,8,8" ToolTip="转换结果写入该目录下的 ns2ios-library 与 ns2ios\games\&lt;Title ID&gt;；建议选择已添加的扫描目录，管理器会自动收录并打包"/>
+     <Button Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Name="PickOut" Content="选择输出目录" Margin="0,0,0,8" HorizontalAlignment="Stretch"/>
+
+     <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Name="Engine" TextWrapping="Wrap" Margin="0,2,0,0" Text="正在检测本地转换引擎…"/>
+
+     <WrapPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,12,0,0">
+      <CheckBox Name="KeepWork" Content="保留中间产物" ToolTip="--keep-work：转换完成后保留中间文件，下次转换可复用；默认只保留 logs/"/>
+      <CheckBox Name="Force" Content="重做已完成的步骤" ToolTip="--force：已经做完的步骤再重做一遍"/>
+      <CheckBox Name="NoShaders" Content="不打包着色器库（GL/Vulkan）" ToolTip="--no-shaders：GL/Vulkan 游戏先不带着色器库打，运行期自行抓取，抓齐前没有画面"/>
+      <CheckBox Name="AllowDamaged" Content="忽略损坏校验" ToolTip="--allow-damaged：哈希校验不过的文件照原样读，少数音轨损坏的 dump 也能打出"/>
+      <CheckBox Name="SkipOodle" Content="跳过 Oodle 检查" ToolTip="--skip-oodle-check：着色器解不开也继续打（只有 LZ5 那种），能打但多半不能玩"/>
+      <CheckBox Name="PackAfter" Content="完成后自动增量打包" ToolTip="关闭本窗口后，管理器会重新扫描并一键增量打包 ns2ios.ipa" IsChecked="True"/>
+     </WrapPanel>
+
+     <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,10,0,0">
+      <ProgressBar Name="Progress" Height="6" VerticalAlignment="Center"
+       Minimum="0" Maximum="6" Value="0" Foreground="#087D71" Background="#DDE5EC" BorderThickness="0" Visibility="Hidden"/>
+      <DockPanel Margin="0,6,0,0">
+       <TextBlock Name="Activity" DockPanel.Dock="Right" Foreground="#566882" FontSize="12"/>
+       <TextBlock Name="Stage" TextTrimming="CharacterEllipsis" Foreground="#12645C" Text=""/>
+      </DockPanel>
+      <ProgressBar Name="SubProgress" Margin="0,6,0,0" Height="5" Maximum="1" Visibility="Collapsed" Foreground="#2563A6" Background="#DDE5EC" BorderThickness="0"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Border Margin="0,12,0,0" Background="White" CornerRadius="10" Padding="8">
+    <TextBox Name="Log" BorderThickness="0" IsReadOnly="True" FontFamily="Consolas" FontSize="12.5"
+     Foreground="#33475F" Background="White" TextWrapping="NoWrap" AcceptsReturn="True"
+     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+   </Border>
+  </DockPanel>
+ </DockPanel>
+</Window>

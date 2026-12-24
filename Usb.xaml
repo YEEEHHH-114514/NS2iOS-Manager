@@ -1,0 +1,45 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="USB 资源传输" Width="670" Height="592"
+ WindowStartupLocation="CenterOwner" ResizeMode="NoResize" FontFamily="Microsoft YaHei UI"
+ FontSize="14" Background="#F3F6F9" Foreground="#19334F">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="17,8"/><Setter Property="Background" Value="#E0E8F1"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Cursor" Value="Hand"/>
+  </Style>
+ </Window.Resources>
+ <DockPanel>
+  <Border DockPanel.Dock="Top" Padding="24,16" Background="#152843">
+   <StackPanel>
+    <TextBlock Name="GameName" Foreground="White" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    <TextBlock Name="Target" Foreground="#B4DAE6" Margin="0,5,0,0" FontSize="13"/>
+   </StackPanel>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Background="White" Padding="24,12">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Name="CloseDialog" Content="关闭" Margin="0,0,10,0"/>
+    <Button Name="Start" Content="开始传输" Background="#0B786D" Foreground="White" IsEnabled="False"/>
+   </StackPanel>
+  </Border>
+  <StackPanel Margin="24,15">
+   <TextBlock Text="电脑上的游戏资源" Margin="0,0,0,6"/>
+   <ComboBox Name="Sources" Padding="6"/>
+   <TextBlock Text="已信任的设备和接收应用" Margin="0,12,0,6"/>
+   <DockPanel>
+    <Button Name="Discover" Content="重新检测" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+    <ComboBox Name="Devices" DisplayMemberPath="name" Padding="6" VerticalContentAlignment="Center"/>
+   </DockPanel>
+   <CheckBox Margin="0,14,0,0" Name="Replace" Content="如资源不同，先在设备上保留旧资源备份，再替换游戏目录"/>
+   <TextBlock Margin="0,9,0,0" FontSize="12" Foreground="#516B85" Text="传输前请退出游戏并解锁设备。只发送游戏资源，不安装 IPA，不写入存档。"/>
+   <DockPanel Margin="0,18,0,7">
+    <TextBlock DockPanel.Dock="Right" Name="Speed" FontSize="13" Foreground="#12645C"/>
+    <TextBlock Name="ProgressText" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
+   </DockPanel>
+   <ProgressBar Name="Bar" Height="15" Foreground="#087D71"/>
+   <TextBlock Name="FileText" Text="当前文件" Margin="0,12,0,5" FontSize="13"/>
+   <ProgressBar Name="FileBar" Height="7" Foreground="#2563A6" Margin="0,0,0,6"/>
+   <TextBox Name="Message" BorderThickness="0" Background="Transparent" IsReadOnly="True"
+     Height="74" Padding="0,4" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" Foreground="#214360"/>
+  </StackPanel>
+ </DockPanel>
+</Window>

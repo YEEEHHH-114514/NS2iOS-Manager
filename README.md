@@ -4,7 +4,8 @@
 
 [下载 0.80 标准版](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.80) · [0.80 更新说明](RELEASE-0.80.md) · [反馈问题](https://github.com/YEEEHHH-114514/NS2iOS-Manager/issues)
 
-**0.80 标准版**内置转换引擎和 Python 运行环境.
+**0.80 标准版**内置转换引擎和 Python 运行环境，支持全新安装或原地升级已有的 0.72、0.74 标准版。界面显示 `0.8`。旧版 Library 用户可访问 [0.73 Library 发布页](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.73)。
+
 
 ## 第一次使用
 
@@ -32,17 +33,22 @@ IMG 是资源文件。生成 IPA 还需要对应的游戏程序，可以从可�
 **如何反馈问题？**  
 请在 Issues 中说明管理器版本、Windows 版本、设备型号、系统版本、操作步骤和报错。请隐去个人路径与设备标识，不要上传游戏文件、账号信息、密钥或存档。
 
+## 从源码构建
+
+使用 Windows x64、Windows PowerShell 5.1、.NET Framework 4.8 和 Inno Setup。应用源码、安装脚本与图标生成脚本位于仓库根目录。
+
+1. 将 Inno Setup 工具放到 `build/Inno`，将构建脚本校验的 CPython 3.14.5 Windows x64 嵌入包放到 `build/python.zip`。
+2. 在相邻目录 `../ns2ios-packer-data` 准备上游 `versions` 和 `python-deps`，在 `vendor` 准备 `lupa-2.9-cp314-cp314-win_amd64.whl`。
+3. 用 CPython 3.14 x64 运行 `python -m pip install --no-deps --target build/Transfer -r usb-packages.txt`，恢复 USB 组件。
+4. 用 Windows PowerShell 运行 `.\build.ps1`。完整安装包输出到 `dist`。运行 `.\build_update.ps1` 可编译标准版快速更新包。
+
+安装器排除上游文档的截图目录。用 `build/App/Runtime/python.exe -B -X utf8 test_bundle.py build/App/Runtime` 可以验证转换引擎的发现和打包流程。
+
 ## 致谢
 
-- 本项目使用 [nxnative](https://github.com/seedds/nxnative) 相关应用壳，参见 [上游许可](LICENSE-nxnative.txt)。
-- 本项目集成 `ns2ios-packer` 作为打包工具，感谢 [ns2ios-shell](https://github.com/xinerqu/ns2ios-shell) 的作者和贡献者。
-- 本项目使用 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) 与设备通信，详见安装目录下的 `Runtime/Transfer` 组件说明。
+- 本项目使用相关应用壳，并保留上游许可文件。 [nxnative](https://github.com/seedds/nxnative) · [上游许可](LICENSE-nxnative.txt)
+- 本项目集成 `ns2ios-packer` 作为打包工具。 [ns2ios-shell](https://github.com/xinerqu/ns2ios-shell)
+- 本项目使用设备通信组件。组件信息见安装目录下的 `Runtime/Transfer`。 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3)
 
-请仅管理自己有权使用的内容。
+本项目与任天堂及任何游戏开发商或发行商无关联。仓库中的项目源码不附带游戏镜像、存档、固件或密钥。请仅管理自己有权使用的内容。
 
-## 声明
-
-NS2iOS Manager 是一个独立开发的第三方工具，基于开源项目 nxnative，并集成开源项目 ns2ios-packer 作为打包引擎。相关开源组件的作者署名及许可条款，请参阅各自项目的许可证文件。
-
-本仓库不包含或分发任何游戏镜像、游戏数据、存档、主机固件或密钥文件，包括 prod.keys 和 title.keys。
-本项目与任天堂及任何游戏开发商或发行商均无关联。文中提及的商标及产品名称归各自权利人所有，仅用于说明兼容性或使用场景。
