@@ -1,16 +1,16 @@
 # NS2iOS Manager
 
-在 Windows 上整理 ns2ios 游戏库、合并已有游戏程序，并通过 USB 把资源发送到 iPhone 或 iPad。
+在 Windows 上转换游戏、整理 ns2ios 游戏库、合并已有游戏程序，并通过 USB 把资源发送到 iPhone 或 iPad。
 
-[下载安装包](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/latest) · [反馈问题](https://github.com/YEEEHHH-114514/NS2iOS-Manager/issues)
+[下载 0.80 标准版](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.80) · [0.80 更新说明](RELEASE-0.80.md) · [反馈问题](https://github.com/YEEEHHH-114514/NS2iOS-Manager/issues)
 
-**0.73 Library 游戏库管理版**适合已经有库模式 IPA 或已转换游戏的用户。可以和 0.72 分目录安装。此版本仅索引 XCI、NSP 文件，不提供原始镜像转换，也不包含游戏、密钥或固件。
+**0.80 标准版**内置转换引擎和 Python 运行环境，支持全新安装或原地升级已有的 0.72、0.74 标准版。界面显示 `0.8`。旧版 Library 用户可访问 [0.73 Library 发布页](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.73)。
 
 ![NS2iOS Manager 游戏库界面](preview.png)
 
 ## 第一次使用
 
-1. 在 Releases 下载 `NS2iOS-Manager-Library-Setup-0.73-x64.exe`，安装到独立目录。支持 Windows 10 1903 及以上 x64 系统，需要 .NET Framework 4.8，无需另装 Python。安装包未签名，可对照发布页的 SHA-256 校验下载文件。
+1. 在 Releases 下载 `NS2iOS-Manager-Setup-0.8-x64.exe`。首次安装请选择空目录。已安装标准版的用户也可使用 `NS2iOS-Manager-Update-0.8-x64.exe` 快速更新。支持 Windows 10 1903 及以上 x64 系统，需要 .NET Framework 4.8，无需另装 Python。安装包未签名，可对照发布页的 SHA-256 校验下载文件。
 2. 如果已有旧版 ns2ios，在「导入历史 IPA」中选择可信备份所在文件夹。管理器会归档可复用的游戏程序，原文件保持不变。
 3. 点击「添加目录」选中已有游戏资源目录，或把已转换的游戏放进安装目录下的 `Converted`。核对列表中的「可打包」和「可通过 USB 发送」数量。
 4. 点击「一键增量打包」，再通过「打开输出目录」查看生成的 `ns2ios.ipa`。默认只生成本地文件。
@@ -21,7 +21,7 @@
 
 - **发送资源**　安装 Apple 设备支持服务，用数据线连接已安装 ns2ios 的设备，解锁并信任电脑。退出游戏，选中有本地 `romfs.img` 的游戏，点击「通过 USB 发送到设备」，核对目标后开始传输。可在窗口查看进度。
 - **覆盖安装**　如需联动 AltServer，先在电脑上配置好 AltServer，只连接一台设备，再勾选「打包后用 AltServer 覆盖安装并发送新增资源」。签名过程可能需要本人确认。
-- **保护旧游戏**　联动安装会检查设备上的游戏程序。缺少旧版本、版本不匹配或读取失败时会阻止安装。用其他工具手动安装时没有这项检查，请先备份存档及旧 IPA。
+- **保护旧游戏**　联动安装会检查有游戏资源的标准 Title ID 目录，并对带游戏资源的非标准目录请求确认。受保护游戏缺少对应程序、版本不匹配或读取失败时会阻止安装。用其他工具手动安装前请先备份存档及旧 IPA。
 
 ## 常见问题
 
