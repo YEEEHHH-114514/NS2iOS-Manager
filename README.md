@@ -2,6 +2,8 @@
 
 在 Windows 上转换游戏、整理 ns2ios 游戏库、合并已有游戏程序，并通过 USB 把资源发送到 iPhone 或 iPad。
 
+[English](README.en.md)
+
 [下载 0.80 标准版](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.80) · [0.80 更新说明](RELEASE-0.80.md) · [反馈问题](https://github.com/YEEEHHH-114514/NS2iOS-Manager/issues)
 
 **0.80 标准版**内置转换引擎和 Python 运行环境，支持全新安装或原地升级已有的 0.72、0.74 标准版。界面显示 `0.8`。旧版 Library 用户可访问 [0.73 Library 发布页](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.73)。
