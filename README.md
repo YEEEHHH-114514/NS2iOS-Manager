@@ -4,9 +4,7 @@
 
 [下载 0.80 标准版](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.80) · [0.80 更新说明](RELEASE-0.80.md) · [反馈问题](https://github.com/YEEEHHH-114514/NS2iOS-Manager/issues)
 
-**0.80 标准版**内置转换引擎和 Python 运行环境，支持全新安装或原地升级已有的 0.72、0.74 标准版。界面显示 `0.8`。旧版 Library 用户可访问 [0.73 Library 发布页](https://github.com/YEEEHHH-114514/NS2iOS-Manager/releases/tag/v0.73)。
-
-![NS2iOS Manager 游戏库界面](preview.png)
+**0.80 标准版**内置转换引擎和 Python 运行环境.
 
 ## 第一次使用
 
@@ -36,4 +34,15 @@ IMG 是资源文件。生成 IPA 还需要对应的游戏程序，可以从可�
 
 ## 致谢
 
-本项目使用 [nxnative](https://github.com/seedds/nxnative) 相关应用壳和 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) 的设备通信能力。参见 [上游许可](LICENSE-nxnative.txt) 和安装目录下的 `Runtime/Transfer` 组件说明。请仅管理自己有权使用的内容。
+- 本项目使用 [nxnative](https://github.com/seedds/nxnative) 相关应用壳，参见 [上游许可](LICENSE-nxnative.txt)。
+- 本项目集成 `ns2ios-packer` 作为打包工具，感谢 [ns2ios-shell](https://github.com/xinerqu/ns2ios-shell) 的作者和贡献者。
+- 本项目使用 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) 与设备通信，详见安装目录下的 `Runtime/Transfer` 组件说明。
+
+请仅管理自己有权使用的内容。
+
+## 声明
+
+NS2iOS Manager 是一个独立开发的第三方工具，基于开源项目 nxnative，并集成开源项目 ns2ios-packer 作为打包引擎。相关开源组件的作者署名及许可条款，请参阅各自项目的许可证文件。
+
+本仓库不包含或分发任何游戏镜像、游戏数据、存档、主机固件或密钥文件，包括 prod.keys 和 title.keys。
+本项目与任天堂及任何游戏开发商或发行商均无关联。文中提及的商标及产品名称归各自权利人所有，仅用于说明兼容性或使用场景。
